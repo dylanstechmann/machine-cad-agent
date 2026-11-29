@@ -140,6 +140,32 @@ The renderer uses primitive collision/visual envelopes and a supported base.
 Mass, torque, friction and control-delay distributions are assumptions, not
 measured purchased components. See [simulation scope and plan](SIMULATION.md).
 
+## Research-lab operations concept, 2026-11-29
+
+Documentation-only addition:
+[docs/lab-operations-concept.md](lab-operations-concept.md) and
+[docs/assets/lab-ops-task.json](assets/lab-ops-task.json) describe a static,
+symbolic lab-manipulation concept for Pocket Pal. No IK/FK solve, pose or
+trajectory generation, motion asset, collision sampling, physics run or
+fabrication export was produced for the lab concept. The concept JSON marks
+every waypoint `CONCEPT/UNVERIFIED`, sets its verification flags false, keeps
+`manufacturing_release: false` and records no build or timeline. The existing
+protein-shake storyboard remains the only built task;
+`configs/pocket_pal.json`, `src/machine_cad/sequence.py`,
+`trajectory.py`, `kinematics.py` and pinned `docs/assets/` build outputs were
+not regenerated.
+
+A new static unittest (`tests/test_lab_ops_concept.py`) passed 7 checks for
+JSON parsing, LF endings, concept/unverified flags, false manufacturing
+release, joint-space frame structure, absence of fabrication-export references,
+documentation boundaries and link-only cross-links. The safe geometry module
+(`tests/test_geometry.py`) ran 14 tests: 13 passed and 1 pre-existing assertion
+failed (`test_baseline_checks_and_single_solids` expected 59 parts while the
+current model reports 141). That geometry assertion is unrelated to this
+docs-only change and was not modified. The MCP test was skipped because it
+writes build artifacts under ignored `builds/`; Docker is unavailable. No
+physical work was done.
+
 ## Physical work outstanding
 
 Continuous trajectory collision freedom and all-pairs interference are not

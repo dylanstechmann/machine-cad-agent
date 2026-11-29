@@ -1,0 +1,519 @@
+{
+  "schema": "pocket-pal-lab-ops-concept/1",
+  "build_id": null,
+  "status": "concept_unverified",
+  "verification_status": "unverified",
+  "concept_only": true,
+  "verification": {
+    "poses_generated": false,
+    "poses_verified": false,
+    "trajectories_generated": false,
+    "collision_checked": false,
+    "kinematics_solved": false,
+    "physics_simulated": false,
+    "hardware_tested": false
+  },
+  "scope": "Static, symbolic concept storyboard for research-lab manipulation with the existing Pocket Pal digital humanoid. Joint-space waypoints are hand-authored illustrative values labelled CONCEPT/UNVERIFIED. No poses, trajectories, motion assets, collision evidence, physics results or manufacturing release are generated or verified by this file. It is not a capability, safety or readiness claim.",
+  "source_sha256": null,
+  "units": {
+    "length": "mm",
+    "volume": "mL",
+    "torque": "N m"
+  },
+  "path_sampling": {
+    "status": "not_generated",
+    "segment_count": 0,
+    "key_pose_count": 0,
+    "required_interior_samples": 0,
+    "checked_interior_samples": 0,
+    "total_checked_poses": 0,
+    "failed_segments": null,
+    "max_observed_tcp_gap_mm": null,
+    "max_observed_euler_gap_deg": null,
+    "policy": {
+      "interpolation": "none",
+      "events": "not scheduled",
+      "limit": "No collision, reach, continuity, force or all-pairs claim is made."
+    }
+  },
+  "physical_readiness": {
+    "manufacturing_release": false,
+    "hardware_match_status": "reference_only_unmeasured",
+    "blocker_count": 6,
+    "blockers": [
+      "Owner-measured Pocket Pal and lab-fixture geometry",
+      "Verified simulation and collision evidence for the concept route",
+      "Risk assessment for the lab environment and sample handling",
+      "Qualified robotics and laboratory-safety review",
+      "Hardware safety case and emergency-stop design",
+      "Measured grip, force and torque limits, none of which are claimed"
+    ]
+  },
+  "pose_interval_seconds": 0.8,
+  "duration_seconds": null,
+  "duration_note": "No timeline was generated. The 0.8 s value is the existing storyboard playback convention only.",
+  "task": {
+    "name": "Research-lab sample-vessel handoff and pipette-tip box transfer",
+    "concept_status": "CONCEPT/UNVERIFIED",
+    "fixture": "Nominal bench transfer pad and a two-level rack or shelf, consistent with the existing 180 mm bench and station envelope.",
+    "objects": [
+      {
+        "name": "sample_vessel",
+        "description": "Capped nominal sample vessel. Dimensions, contents, mass and material are not measured.",
+        "intended_arm": "right_arm"
+      },
+      {
+        "name": "pipette_tip_box",
+        "description": "Nominal hinged tip box grasped by a side lip. Dimensions, mass and lid behaviour are not measured.",
+        "intended_arm": "left_arm"
+      },
+      {
+        "name": "rack",
+        "description": "Nominal rack or shelf with open slots. No fit, clearance or collision claim is made.",
+        "intended_arm": null
+      }
+    ],
+    "kinematics_envelope": {
+      "arm": "two-link 180 mm upper plus 180 mm lower arm with a 75 mm nominal tool offset",
+      "hand": "five-digit hand with a 130 mm maximum commanded aperture",
+      "bench_height_mm": 180.0,
+      "shoulder_span_mm": 220.0,
+      "note": "The concept tasks are chosen to look plausible inside the existing symbolic envelope. Reachability, joint limits and collisions are not solved or verified."
+    },
+    "waypoint_provenance": "Hand-authored illustrative joint values for a static storyboard. They are not IK output, not simulated and not collision-checked."
+  },
+  "frames": [
+    {
+      "index": 0,
+      "label": "Walk to the lab transfer bench",
+      "phase": "approach_bench",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 0.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 1,
+      "label": "Face the sample transfer pad",
+      "phase": "approach_bench",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "label": "Raise the right hand above the sample vessel",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 90.0,
+          "shoulder_pitch_deg": 30.0,
+          "elbow_pitch_deg": -130.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "label": "Approach the vessel cap from above",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 90.0,
+          "shoulder_pitch_deg": 42.0,
+          "elbow_pitch_deg": -144.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "label": "Close a five-digit grasp on the vessel",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": "grasp",
+      "held_object": "sample_vessel",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 90.0,
+          "shoulder_pitch_deg": 42.0,
+          "elbow_pitch_deg": -144.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 55.0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "label": "Lift the vessel clear of the transfer pad",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": "sample_vessel",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 85.0,
+          "shoulder_pitch_deg": 55.0,
+          "elbow_pitch_deg": -120.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 55.0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "label": "Carry the vessel toward the rack",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": "sample_vessel",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 60.0,
+          "shoulder_pitch_deg": 50.0,
+          "elbow_pitch_deg": -110.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 55.0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "label": "Lower the vessel above a rack slot",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": "sample_vessel",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 48.0,
+          "shoulder_pitch_deg": 53.0,
+          "elbow_pitch_deg": -109.0,
+          "tool_euler_deg": [0.0, 0.0, -10.0],
+          "grip_opening_mm": 55.0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "label": "Release the vessel at the rack slot",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": "release",
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 48.0,
+          "shoulder_pitch_deg": 53.0,
+          "elbow_pitch_deg": -109.0,
+          "tool_euler_deg": [0.0, 0.0, -10.0],
+          "grip_opening_mm": 120.0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "label": "Withdraw the empty right hand",
+      "phase": "sample_handoff",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 70.0,
+          "shoulder_pitch_deg": 30.0,
+          "elbow_pitch_deg": -130.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "label": "Raise the left hand above the tip box",
+      "phase": "tip_box_transfer",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": 128.0,
+          "shoulder_pitch_deg": 30.0,
+          "elbow_pitch_deg": -120.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "label": "Close the grasp on the tip-box side lip",
+      "phase": "tip_box_transfer",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": "grasp",
+      "held_object": "pipette_tip_box",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": 128.0,
+          "shoulder_pitch_deg": 40.0,
+          "elbow_pitch_deg": -111.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 80.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "label": "Lift and carry the tip box toward the shelf",
+      "phase": "tip_box_transfer",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": "pipette_tip_box",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": 120.0,
+          "shoulder_pitch_deg": 50.0,
+          "elbow_pitch_deg": -105.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 80.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 13,
+      "label": "Place the tip box on the shelf",
+      "phase": "tip_box_transfer",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": null,
+      "held_object": "pipette_tip_box",
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": 115.0,
+          "shoulder_pitch_deg": 45.0,
+          "elbow_pitch_deg": -100.0,
+          "tool_euler_deg": [0.0, 0.0, 10.0],
+          "grip_opening_mm": 80.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 14,
+      "label": "Release and withdraw the empty left hand",
+      "phase": "tip_box_transfer",
+      "dialogue": "",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": "release",
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 40.0,
+        "left_arm": {
+          "shoulder_yaw_deg": 115.0,
+          "shoulder_pitch_deg": 45.0,
+          "elbow_pitch_deg": -100.0,
+          "tool_euler_deg": [0.0, 0.0, 10.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    },
+    {
+      "index": 15,
+      "label": "Stop for human review; no operation is authorized",
+      "phase": "review_handoff",
+      "dialogue": "Concept only. Human review is required before any lab operation.",
+      "concept_status": "CONCEPT/UNVERIFIED",
+      "event": "human_review_required",
+      "held_object": null,
+      "waypoint": {
+        "provenance": "CONCEPT/UNVERIFIED",
+        "body_y_mm": 0.0,
+        "left_arm": {
+          "shoulder_yaw_deg": -65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        },
+        "right_arm": {
+          "shoulder_yaw_deg": 65.0,
+          "shoulder_pitch_deg": 0.0,
+          "elbow_pitch_deg": -127.0,
+          "tool_euler_deg": [0.0, 0.0, 0.0],
+          "grip_opening_mm": 125.0
+        }
+      }
+    }
+  ]
+}

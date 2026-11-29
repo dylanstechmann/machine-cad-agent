@@ -37,6 +37,11 @@ will be tight, undamaged or easy to reopen.
 compares published skeletons, arms, dexterous hands, soft pads and simulation
 assets, with direct CAD/BOM links, reuse terms and an under-$1,000 first stage.
 
+The [research-lab operations concept](docs/lab-operations-concept.md) is a
+static, unverified storyboard connecting Pocket Pal to sample-vessel handoff,
+pipette-tip box transfer and construction-interface ideas. It adds no generated
+poses, collision evidence or capability claims.
+
 ## Run it
 
 Prerequisite: Docker with Compose v2 running. The pinned CadQuery runtime uses
