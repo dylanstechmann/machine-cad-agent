@@ -1,0 +1,174 @@
+{
+  "schema": "pocket-pal-variant-comparison-concept/1",
+  "concept_only": true,
+  "physical_readiness": {
+    "manufacturing_release": false,
+    "physical_operation_authorized": false
+  },
+  "scope": "Symbolic concept comparison of the same inert carrier transfer across manual fixture, stationary arm, and Pocket Pal humanoid variants. Energy, duration, intervention, and workspace entries are explicit synthetic assumptions. No IK/FK solve, physics simulation, collision check, hardware trial, or manufacturing release is performed.",
+  "evidence": {
+    "checked_poses": 0,
+    "physics_validated": false,
+    "measured_capability": false,
+    "hardware_tested": false
+  },
+  "shared_task": {
+    "task_id": "inert-carrier-variant-comparison",
+    "name": "Inert farm tote label and lab carrier transfer across manual, stationary-arm, and humanoid variants",
+    "domain_links": [
+      "rural-florida-agriculture",
+      "habitat-resource-sandbox",
+      "open-construction-equipment",
+      "humanoid-robotics"
+    ],
+    "objects": [
+      {
+        "name": "farm_tote_label",
+        "description": "Inert tagged farm tote label transferred across the mock bench; mass and friction unmeasured.",
+        "inert": true
+      },
+      {
+        "name": "inert_lab_carrier",
+        "description": "Inert nominal research-lab carrier transferred to a staging pad; mass, geometry, and clearance unmeasured.",
+        "inert": true
+      }
+    ]
+  },
+  "variants": [
+    {
+      "variant_id": "manual_fixture",
+      "morphology": "manual_fixture",
+      "label": "Manual bench fixture with human operator custody",
+      "concept_only": true,
+      "physical_readiness": {
+        "manufacturing_release": false
+      },
+      "workspace_footprint_class": "bench_compact_manual",
+      "assumptions": {
+        "synthetic_only": true,
+        "assumed_duration_minutes": 15.0,
+        "assumed_energy_kwh": 0.0,
+        "required_supervisor_interventions": 1,
+        "note": "Synthetic baseline assumption: human operator performs transfer directly on a passive alignment fixture; zero robotic actuator energy modeled."
+      },
+      "evidence": {
+        "checked_poses": 0,
+        "physics_validated": false,
+        "measured_capability": false
+      },
+      "task": {
+        "name": "Manual fixture transfer of farm_tote_label and inert_lab_carrier",
+        "objects": [
+          {
+            "name": "farm_tote_label",
+            "intended_arm": "left_arm"
+          },
+          {
+            "name": "inert_lab_carrier",
+            "intended_arm": "right_arm"
+          }
+        ]
+      },
+      "frames": [
+        {"index": 0, "event": null, "held_object": null},
+        {"index": 1, "event": "grasp", "held_object": "farm_tote_label"},
+        {"index": 2, "event": "release", "held_object": null},
+        {"index": 3, "event": "grasp", "held_object": "inert_lab_carrier"},
+        {"index": 4, "event": "release", "held_object": null},
+        {"index": 5, "event": "human_review_required", "held_object": null}
+      ]
+    },
+    {
+      "variant_id": "stationary_arm",
+      "morphology": "fixed_arm",
+      "label": "Stationary bench-mounted arm concept",
+      "concept_only": true,
+      "physical_readiness": {
+        "manufacturing_release": false
+      },
+      "workspace_footprint_class": "fixed_pedestal_cell",
+      "assumptions": {
+        "synthetic_only": true,
+        "assumed_duration_minutes": 20.0,
+        "assumed_energy_kwh": 0.4,
+        "required_supervisor_interventions": 1,
+        "note": "Synthetic assumption: fixed-base bench manipulator inside a bounded workcell; duration and energy are invented bookkeeping placeholders, not measured actuator draw."
+      },
+      "evidence": {
+        "checked_poses": 0,
+        "physics_validated": false,
+        "measured_capability": false
+      },
+      "task": {
+        "name": "Stationary arm transfer of farm_tote_label and inert_lab_carrier",
+        "objects": [
+          {
+            "name": "farm_tote_label",
+            "intended_arm": "right_arm"
+          },
+          {
+            "name": "inert_lab_carrier",
+            "intended_arm": "right_arm"
+          }
+        ]
+      },
+      "frames": [
+        {"index": 0, "event": null, "held_object": null},
+        {"index": 1, "event": "grasp", "held_object": "farm_tote_label"},
+        {"index": 2, "event": null, "held_object": "farm_tote_label"},
+        {"index": 3, "event": "release", "held_object": null},
+        {"index": 4, "event": "grasp", "held_object": "inert_lab_carrier"},
+        {"index": 5, "event": null, "held_object": "inert_lab_carrier"},
+        {"index": 6, "event": "release", "held_object": null},
+        {"index": 7, "event": "human_review_required", "held_object": null}
+      ]
+    },
+    {
+      "variant_id": "pocket_pal_humanoid",
+      "morphology": "humanoid",
+      "label": "Pocket Pal digital humanoid concept",
+      "concept_only": true,
+      "physical_readiness": {
+        "manufacturing_release": false
+      },
+      "workspace_footprint_class": "mobile_biped_corridor_and_bench",
+      "assumptions": {
+        "synthetic_only": true,
+        "assumed_duration_minutes": 30.0,
+        "assumed_energy_kwh": 1.0,
+        "required_supervisor_interventions": 2,
+        "note": "Synthetic assumption aligned with the 30-minute, 2 kW (1.0 kWh) portfolio scheduling exercise; includes bench-approach supervision and closing human review. No walking, balance, or actuator power is measured."
+      },
+      "evidence": {
+        "checked_poses": 0,
+        "physics_validated": false,
+        "measured_capability": false
+      },
+      "task": {
+        "name": "Pocket Pal humanoid transfer of farm_tote_label and inert_lab_carrier",
+        "objects": [
+          {
+            "name": "farm_tote_label",
+            "intended_arm": "left_arm"
+          },
+          {
+            "name": "inert_lab_carrier",
+            "intended_arm": "right_arm"
+          }
+        ]
+      },
+      "frames": [
+        {"index": 0, "event": null, "held_object": null},
+        {"index": 1, "event": null, "held_object": null},
+        {"index": 2, "event": "grasp", "held_object": "farm_tote_label"},
+        {"index": 3, "event": null, "held_object": "farm_tote_label"},
+        {"index": 4, "event": "release", "held_object": null},
+        {"index": 5, "event": "grasp", "held_object": "inert_lab_carrier"},
+        {"index": 6, "event": null, "held_object": "inert_lab_carrier"},
+        {"index": 7, "event": "release", "held_object": null},
+        {"index": 8, "event": null, "held_object": null},
+        {"index": 9, "event": "human_review_required", "held_object": null}
+      ]
+    }
+  ]
+}

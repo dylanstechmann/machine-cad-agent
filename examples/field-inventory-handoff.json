@@ -1,0 +1,22 @@
+{
+  "schema": "pocket-pal-field-inventory-concept/1",
+  "concept_only": true,
+  "physical_readiness": {"manufacturing_release": false},
+  "task": {
+    "name": "Mock transfer bench for a farm tote label and a construction equipment asset tag",
+    "objects": [
+      {"name": "farm_tote_label", "intended_arm": "left_arm"},
+      {"name": "equipment_asset_tag", "intended_arm": "right_arm"}
+    ]
+  },
+  "frames": [
+    {"index": 0, "event": null, "held_object": null},
+    {"index": 1, "event": "grasp", "held_object": "farm_tote_label"},
+    {"index": 2, "event": null, "held_object": "farm_tote_label"},
+    {"index": 3, "event": "release", "held_object": null},
+    {"index": 4, "event": "grasp", "held_object": "equipment_asset_tag"},
+    {"index": 5, "event": null, "held_object": "equipment_asset_tag"},
+    {"index": 6, "event": "release", "held_object": null},
+    {"index": 7, "event": "human_review_required", "held_object": null}
+  ]
+}

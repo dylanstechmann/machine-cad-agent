@@ -151,3 +151,45 @@ digital check would still not authorize physical operation.
 - Geometry authority is owner measurement.
 - Pinned files and existing uncommitted work are preserved.
 - Repository text uses LF endings.
+
+## Checking symbolic custody
+
+The two storyboard replays print each object's grasp and release frame, its
+declared arm, the closing human-review frame and the SHA-256 of the source.
+The field example reuses the lab's event vocabulary for an inert farm tote
+label and an equipment asset tag at a mock transfer bench.
+
+```sh
+python3 scripts/audit_handoffs.py lab
+python3 scripts/audit_handoffs.py field
+```
+
+The check replays the held-object state through each frame and rejects
+unexplained pickups, drops, overlapping grasps and a review while an object
+is held. These are checks of the authored event sequence. Reach, grip and
+physical transfer remain unverified.
+
+## Comparing task variants and exporting a readiness packet
+
+`examples/variant-comparison-inert-transfer.json` (`pocket-pal-variant-comparison-concept/1`)
+compares the same inert transfer (`farm_tote_label` and `inert_lab_carrier`)
+across `manual_fixture`, `stationary_arm`, and `pocket_pal_humanoid` using
+synthetic duration, energy, footprint, and supervisor-intervention assumptions
+with `checked_poses: 0`, `physics_validated: false`, and
+`manufacturing_release: false`.
+
+```sh
+python3 scripts/audit_handoffs.py variants
+python3 scripts/export_readiness_packet.py
+```
+
+`audit_handoffs.py variants` (alias `compare-variants`) replays all three
+variants under the same grasp/release/human-review custody rules and emits a
+deterministic `pocket-pal-variant-scorecard/1` summary while keeping `lab` and
+`field` outputs unchanged. `export_readiness_packet.py` reads
+`configs/pocket_pal.json`, `configs/hardware_reference.json`, and the concept
+storyboards with the Python standard library only and emits a deterministic
+`pocket-pal-readiness-packet/1` payload with source SHA-256 pins, explicit
+`missing` status for every `null` hardware-reference field, Stage 1-3 blockers,
+concept-only OCE links (`RI-015`, `RI-019`, `RI-020`), and fail-closed
+`manufacturing_release: false` and `physical_operation_authorized: false` gates.
