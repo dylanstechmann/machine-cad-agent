@@ -1,0 +1,63 @@
+{
+  "schema": "pocket-pal-inert-transfer-sweep-concept/1",
+  "concept_only": true,
+  "physical_readiness": {
+    "manufacturing_release": false,
+    "physical_operation_authorized": false
+  },
+  "scope": "Synthetic concept definition for a deterministic grid sweep over inert tote transfer parameters (payload mass and arm reach) for the manual_fixture, stationary_arm, and pocket_pal_humanoid variant classes. Duration and energy outputs are symbolic bookkeeping extrapolations of the synthetic assumptions declared by examples/variant-comparison-inert-transfer.json. No IK/FK solve, physics simulation, collision check, hardware trial, measured capability, or manufacturing release is performed.",
+  "evidence": {
+    "checked_poses": 0,
+    "physics_validated": false,
+    "measured_capability": false
+  },
+  "symbolic_model": {
+    "reference": {
+      "payload_kg": 4.0,
+      "reach_m": 0.6
+    },
+    "duration_formula": "symbolic_duration_minutes = baseline_duration_minutes * (1 + duration_mass_gain * (payload_kg / reference_payload_kg - 1) + duration_reach_gain * (reach_m / reference_reach_m - 1))",
+    "energy_formula": "symbolic_energy_kwh = baseline_energy_kwh * (1 + energy_mass_gain * (payload_kg / reference_payload_kg - 1) + energy_reach_gain * (reach_m / reference_reach_m - 1))",
+    "rounding": "symbolic outputs are rounded to 6 decimal places for presentation only",
+    "note": "Baseline duration and energy are the synthetic assumptions declared by examples/variant-comparison-inert-transfer.json and are re-validated through scripts/audit_handoffs.py audit_variant_comparison; the sweep refuses to run if they diverge. Gains are unitless synthetic placeholders, not measured performance. At the reference point the sweep reproduces the declared baselines exactly."
+  },
+  "grid": {
+    "payload_kg": [2.0, 4.0, 6.0, 8.0],
+    "reach_m": [0.4, 0.6, 0.8]
+  },
+  "variants": [
+    {
+      "variant_id": "manual_fixture",
+      "morphology": "manual_fixture",
+      "baseline_duration_minutes": 15.0,
+      "baseline_energy_kwh": 0.0,
+      "duration_mass_gain": 0.1,
+      "duration_reach_gain": 0.05,
+      "energy_mass_gain": 0.0,
+      "energy_reach_gain": 0.0,
+      "note": "Human operator on a passive alignment fixture; no robotic actuator energy is modeled, so symbolic energy stays at the declared zero baseline across the whole grid."
+    },
+    {
+      "variant_id": "stationary_arm",
+      "morphology": "fixed_arm",
+      "baseline_duration_minutes": 20.0,
+      "baseline_energy_kwh": 0.4,
+      "duration_mass_gain": 0.08,
+      "duration_reach_gain": 0.1,
+      "energy_mass_gain": 0.25,
+      "energy_reach_gain": 0.1,
+      "note": "Fixed-base bench manipulator concept inside a bounded workcell; load and reach gains are invented bookkeeping placeholders, not measured actuator draw."
+    },
+    {
+      "variant_id": "pocket_pal_humanoid",
+      "morphology": "humanoid",
+      "baseline_duration_minutes": 30.0,
+      "baseline_energy_kwh": 1.0,
+      "duration_mass_gain": 0.05,
+      "duration_reach_gain": 0.2,
+      "energy_mass_gain": 0.2,
+      "energy_reach_gain": 0.15,
+      "note": "Mobile biped concept aligned with the 30-minute, 2 kW (1.0 kWh) portfolio scheduling exercise; no walking, balance, or actuator power is measured."
+    }
+  ]
+}

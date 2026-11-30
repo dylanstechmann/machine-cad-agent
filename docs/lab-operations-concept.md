@@ -193,3 +193,26 @@ storyboards with the Python standard library only and emits a deterministic
 `missing` status for every `null` hardware-reference field, Stage 1-3 blockers,
 concept-only OCE links (`RI-015`, `RI-019`, `RI-020`), and fail-closed
 `manufacturing_release: false` and `physical_operation_authorized: false` gates.
+
+## Sweeping inert-transfer parameters
+
+`examples/inert-transfer-sweep.json` (`pocket-pal-inert-transfer-sweep-concept/1`)
+defines a deterministic grid sweep over payload mass (2, 4, 6, 8 kg) and arm
+reach (0.4, 0.6, 0.8 m) for the same three variant classes. Baseline duration
+and energy are the synthetic assumptions declared by the variant comparison
+fixture and re-validated through `audit_handoffs.py`; the sweep refuses to run
+if they diverge. Grid cells apply explicit unitless gains to those baselines,
+so the reference cell (4 kg, 0.6 m) reproduces the declared baselines exactly.
+
+```sh
+python3 scripts/sweep_inert_transfer.py
+python3 scripts/sweep_inert_transfer.py --output sweep.json --expect-pin sweep_fixture=<sha256>
+```
+
+The script uses the Python standard library only and emits a deterministic
+`pocket-pal-inert-transfer-sweep/1` payload with `symbolic_model_only: true`,
+`checked_poses: 0`, `physics_validated: false`, `measured_capability: false`,
+`manufacturing_release: false`, per-variant descriptive min/max across the
+grid, and SHA-256 pins for both source fixtures. Pin mismatches, unknown pin
+keys, and malformed or tampered fixtures exit 1. No IK/FK solve, physics
+simulation, collision check, hardware trial or capability claim is performed.

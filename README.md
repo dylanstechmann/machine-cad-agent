@@ -39,8 +39,9 @@ assets, with direct CAD/BOM links, reuse terms and an under-$1,000 first stage.
 
 The [research-lab operations concept](docs/lab-operations-concept.md) is a
 static, unverified storyboard connecting Pocket Pal to sample-vessel handoff,
-pipette-tip box transfer and construction-interface ideas. It adds no generated
-poses, collision evidence or capability claims.
+pipette-tip box transfer and construction-interface ideas, plus a symbolic
+inert-transfer parameter sweep. These add no generated poses, collision
+evidence or capability claims.
 
 ## Run it
 
